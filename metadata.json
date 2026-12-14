@@ -1,0 +1,8 @@
+{
+  "name": "Niyojan 2.0 - Planning & Operations Cockpit",
+  "description": "Niyojan 2.0 - Material Requirements Planning (MRP), Line Capacity Constraints, Vendor Delivery Schedules, and Production Operations Cockpit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

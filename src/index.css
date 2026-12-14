@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   COHESIVE MINIMALIST 3-ACCENT PALETTE (PAIRING WITH SLATE BASE)
+   1. Primary Accent (Steel Blue): blue, indigo, sky, cyan, violet, purple
+   2. Positive / Ready (Muted Sage-Teal): emerald, green, teal
+   3. Attention / Shortage (Warm Amber & Muted Terracotta): amber, orange, yellow, rose, red
+   All noisy neon/rainbow hues are consolidated into these 3 restrained,
+   executive-grade tones with full light/dark luminance contrast.
+   ============================================================================ */
+@theme {
+  /* -------------------------------------------------------------------------
+     ACCENT 1: STEEL BLUE (Primary Interactive, Active States & Plan Metrics)
+     Unifies blue, indigo, sky, cyan, violet, purple into one Steel Blue scale
+     ------------------------------------------------------------------------- */
+  --color-blue-50: #f0f5fa;
+  --color-blue-100: #e1ebf5;
+  --color-blue-200: #c3d7eb;
+  --color-blue-300: #94b8db;
+  --color-blue-400: #5c92c7;
+  --color-blue-500: #3670ab;
+  --color-blue-600: #25578a;
+  --color-blue-700: #1d446e;
+  --color-blue-800: #19385a;
+  --color-blue-900: #152e4a;
+  --color-blue-950: #0d1d30;
+
+  --color-indigo-50: #f0f5fa;
+  --color-indigo-100: #e1ebf5;
+  --color-indigo-200: #c3d7eb;
+  --color-indigo-300: #94b8db;
+  --color-indigo-400: #5c92c7;
+  --color-indigo-500: #3670ab;
+  --color-indigo-600: #25578a;
+  --color-indigo-700: #1d446e;
+  --color-indigo-800: #19385a;
+  --color-indigo-900: #152e4a;
+  --color-indigo-950: #0d1d30;
+
+  --color-sky-50: #f0f5fa;
+  --color-sky-100: #e1ebf5;
+  --color-sky-200: #c3d7eb;
+  --color-sky-300: #94b8db;
+  --color-sky-400: #5c92c7;
+  --color-sky-500: #3670ab;
+  --color-sky-600: #25578a;
+  --color-sky-700: #1d446e;
+  --color-sky-800: #19385a;
+  --color-sky-900: #152e4a;
+  --color-sky-950: #0d1d30;
+
+  --color-cyan-50: #f0f5fa;
+  --color-cyan-100: #e1ebf5;
+  --color-cyan-200: #c3d7eb;
+  --color-cyan-300: #94b8db;
+  --color-cyan-400: #5c92c7;
+  --color-cyan-500: #3670ab;
+  --color-cyan-600: #25578a;
+  --color-cyan-700: #1d446e;
+  --color-cyan-800: #19385a;
+  --color-cyan-900: #152e4a;
+  --color-cyan-950: #0d1d30;
+
+  --color-violet-50: #f0f5fa;
+  --color-violet-100: #e1ebf5;
+  --color-violet-200: #c3d7eb;
+  --color-violet-300: #94b8db;
+  --color-violet-400: #5c92c7;
+  --color-violet-500: #3670ab;
+  --color-violet-600: #25578a;
+  --color-violet-700: #1d446e;
+  --color-violet-800: #19385a;
+  --color-violet-900: #152e4a;
+  --color-violet-950: #0d1d30;
+
+  --color-purple-50: #f0f5fa;
+  --color-purple-100: #e1ebf5;
+  --color-purple-200: #c3d7eb;
+  --color-purple-300: #94b8db;
+  --color-purple-400: #5c92c7;
+  --color-purple-500: #3670ab;
+  --color-purple-600: #25578a;
+  --color-purple-700: #1d446e;
+  --color-purple-800: #19385a;
+  --color-purple-900: #152e4a;
+  --color-purple-950: #0d1d30;
+
+  /* -------------------------------------------------------------------------
+     ACCENT 2: MUTED SAGE-TEAL (Material Ready, Sufficient Coverage, On-Track)
+     Unifies emerald, green, teal into one calm architectural Sage-Teal scale
+     ------------------------------------------------------------------------- */
+  --color-emerald-50: #f1f8f6;
+  --color-emerald-100: #dceee9;
+  --color-emerald-200: #bce0d6;
+  --color-emerald-300: #8ec8b9;
+  --color-emerald-400: #5aa996;
+  --color-emerald-500: #388b78;
+  --color-emerald-600: #286f5f;
+  --color-emerald-700: #21594d;
+  --color-emerald-800: #1d483f;
+  --color-emerald-900: #193b34;
+  --color-emerald-950: #0d221e;
+
+  --color-green-50: #f1f8f6;
+  --color-green-100: #dceee9;
+  --color-green-200: #bce0d6;
+  --color-green-300: #8ec8b9;
+  --color-green-400: #5aa996;
+  --color-green-500: #388b78;
+  --color-green-600: #286f5f;
+  --color-green-700: #21594d;
+  --color-green-800: #1d483f;
+  --color-green-900: #193b34;
+  --color-green-950: #0d221e;
+
+  --color-teal-50: #f1f8f6;
+  --color-teal-100: #dceee9;
+  --color-teal-200: #bce0d6;
+  --color-teal-300: #8ec8b9;
+  --color-teal-400: #5aa996;
+  --color-teal-500: #388b78;
+  --color-teal-600: #286f5f;
+  --color-teal-700: #21594d;
+  --color-teal-800: #1d483f;
+  --color-teal-900: #193b34;
+  --color-teal-950: #0d221e;
+
+  /* -------------------------------------------------------------------------
+     ACCENT 3: WARM OCHRE & TERRACOTTA (Caution, Overrides, Shortages & Alerts)
+     Unifies amber/orange/yellow into Warm Ochre and rose/red into Muted Terracotta
+     ------------------------------------------------------------------------- */
+  --color-amber-50: #fbf8f1;
+  --color-amber-100: #f5eedb;
+  --color-amber-200: #eadbb5;
+  --color-amber-300: #dbc086;
+  --color-amber-400: #c89f56;
+  --color-amber-500: #b58336;
+  --color-amber-600: #996828;
+  --color-amber-700: #7c5122;
+  --color-amber-800: #664220;
+  --color-amber-900: #54371d;
+  --color-amber-950: #301d0e;
+
+  --color-orange-50: #fbf8f1;
+  --color-orange-100: #f5eedb;
+  --color-orange-200: #eadbb5;
+  --color-orange-300: #dbc086;
+  --color-orange-400: #c89f56;
+  --color-orange-500: #b58336;
+  --color-orange-600: #996828;
+  --color-orange-700: #7c5122;
+  --color-orange-800: #664220;
+  --color-orange-900: #54371d;
+  --color-orange-950: #301d0e;
+
+  --color-yellow-50: #fbf8f1;
+  --color-yellow-100: #f5eedb;
+  --color-yellow-200: #eadbb5;
+  --color-yellow-300: #dbc086;
+  --color-yellow-400: #c89f56;
+  --color-yellow-500: #b58336;
+  --color-yellow-600: #996828;
+  --color-yellow-700: #7c5122;
+  --color-yellow-800: #664220;
+  --color-yellow-900: #54371d;
+  --color-yellow-950: #301d0e;
+
+  --color-rose-50: #fbf4f4;
+  --color-rose-100: #f6e5e5;
+  --color-rose-200: #edd0d0;
+  --color-rose-300: #dfaFAF;
+  --color-rose-400: #cb8282;
+  --color-rose-500: #b55b5b;
+  --color-rose-600: #9c4444;
+  --color-rose-700: #823636;
+  --color-rose-800: #6c2f2f;
+  --color-rose-900: #5b2b2b;
+  --color-rose-950: #321414;
+
+  --color-red-50: #fbf4f4;
+  --color-red-100: #f6e5e5;
+  --color-red-200: #edd0d0;
+  --color-red-300: #dfaFAF;
+  --color-red-400: #cb8282;
+  --color-red-500: #b55b5b;
+  --color-red-600: #9c4444;
+  --color-red-700: #823636;
+  --color-red-800: #6c2f2f;
+  --color-red-900: #5b2b2b;
+  --color-red-950: #321414;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Monospace figures with tabular nums for vertical numeric alignment */
+  .font-mono,
+  table td,
+  table th {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Authentic SAP GUI ALV Grid Table Styling */
+  table {
+    border-collapse: collapse;
+  }
+
+  html:not(.dark) table thead tr {
+    background-color: #dce6f2;
+    color: #142d4c;
+    border-bottom: 1px solid #8da0b8;
+  }
+
+  html:not(.dark) table th {
+    border-right: 1px solid #b0bac5;
+    border-bottom: 1px solid #8da0b8;
+  }
+
+  html:not(.dark) table td {
+    border-right: 1px solid #d0d9e3;
+    border-bottom: 1px solid #d8e0e9;
+  }
+
+  /* Classic SAP GUI Input Focus Highlight (Pale Cream #fff8dc in Light Mode) */
+  html:not(.dark) input[type="text"]:focus,
+  html:not(.dark) input[type="number"]:focus,
+  html:not(.dark) input[type="search"]:focus,
+  html:not(.dark) select:focus,
+  html:not(.dark) textarea:focus {
+    background-color: #fff8dc;
+    border-color: #1d446e;
+  }
+
+  /* Sharp SAP GUI Window & Control Corners */
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-lg,
+  .rounded-md {
+    border-radius: 2px;
+  }
+
+  /* Custom subtle SAP scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #dce6f2;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #8da0b8;
+    border-radius: 0px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 0px;
+  }
+}
+
+/* Disable distracting pulsing/bouncing animations across all views */
+.animate-pulse,
+.animate-bounce,
+.animate-ping {
+  animation: none !important;
+}
+
+/* ============================================================================
+   GLOBAL ROW DENSITY MODES ('COMPACT' VS 'COMFORTABLE')
+   Applied to the application root to adjust table row heights globally
+   ============================================================================ */
+
+/* 1. COMPACT MODE (High-density ALV grid: tight row heights & cell padding) */
+.niyojan-compact-tables table th,
+.density-compact table th {
+  padding-top: 0.2rem !important;
+  padding-bottom: 0.2rem !important;
+  padding-left: 0.35rem !important;
+  padding-right: 0.35rem !important;
+  font-size: 10.5px !important;
+  line-height: 1.15 !important;
+  height: 26px !important;
+}
+
+.niyojan-compact-tables table td,
+.density-compact table td {
+  padding-top: 0.14rem !important;
+  padding-bottom: 0.14rem !important;
+  padding-left: 0.35rem !important;
+  padding-right: 0.35rem !important;
+  font-size: 11px !important;
+  line-height: 1.18 !important;
+  height: 24px !important;
+}
+
+.niyojan-compact-tables table tbody tr,
+.density-compact table tbody tr {
+  height: 24px !important;
+}
+
+.niyojan-compact-tables table td input,
+.niyojan-compact-tables table td select,
+.density-compact table td input,
+.density-compact table td select {
+  padding-top: 0.08rem !important;
+  padding-bottom: 0.08rem !important;
+  font-size: 11px !important;
+  min-height: 20px !important;
+}
+
+/* 2. COMFORTABLE MODE (Spacious row heights, breathable vertical padding & legibility) */
+.niyojan-comfortable-tables table th,
+.density-comfortable table th {
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.55rem !important;
+  padding-left: 0.65rem !important;
+  padding-right: 0.65rem !important;
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  height: 40px !important;
+}
+
+.niyojan-comfortable-tables table td,
+.density-comfortable table td {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  padding-left: 0.65rem !important;
+  padding-right: 0.65rem !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  height: 42px !important;
+}
+
+.niyojan-comfortable-tables table tbody tr,
+.density-comfortable table tbody tr {
+  height: 42px !important;
+}
+
+.niyojan-comfortable-tables table td input,
+.niyojan-comfortable-tables table td select,
+.density-comfortable table td input,
+.density-comfortable table td select {
+  padding-top: 0.28rem !important;
+  padding-bottom: 0.28rem !important;
+  font-size: 12px !important;
+  min-height: 30px !important;
+}
+
+
+/* ============================================================================
+   1. HIDE WASTED TOP T-CODE HEADERS, LOCAL FILTERS & KPI CARDS BY DEFAULT
+   Users can toggle Unhide/Hide anytime via GlobalFilterBar or Table Toolbar
+   ============================================================================ */
+#sap-dynpro-main[data-hide-tcode-headers="true"] [data-niyojan-collapsible-header="true"] {
+  display: none !important;
+}
+
+/* Remove extra top margin when preceding sibling headers are hidden */
+#sap-dynpro-main[data-hide-tcode-headers="true"] [data-niyojan-collapsible-header="true"] + * {
+  margin-top: 0 !important;
+}
+
+/* ============================================================================
+   2. UNIVERSAL TABULAR ROW FREEZE & STICKY HEADER VIEWPORT
+   ============================================================================ */
+.niyojan-table-scroll-viewport {
+  max-height: calc(100vh - 145px);
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  position: relative;
+}
+
+#sap-dynpro-main[data-hide-tcode-headers="false"] .niyojan-table-scroll-viewport {
+  max-height: calc(100vh - 255px);
+}
+
+/* Ensure sticky table headers have solid opaque backgrounds and high-contrast text when scrolling */
+html:not(.dark) .niyojan-table-scroll-viewport thead th,
+html:not(.dark) .niyojan-table-scroll-viewport thead td {
+  background-color: #dce6f2;
+  color: #142d4c;
+  box-shadow: 0 1px 0 #8da0b8;
+}
+
+/* Preserve dark header background & crisp white text for dark-themed tables (e.g. Timeline Track, PK01, VK11) */
+html:not(.dark) .bg-slate-900 .niyojan-table-scroll-viewport thead th,
+html:not(.dark) .bg-slate-950 .niyojan-table-scroll-viewport thead th,
+html:not(.dark) .niyojan-table-scroll-viewport thead tr.bg-slate-800 th,
+html:not(.dark) .niyojan-table-scroll-viewport thead tr.bg-slate-900 th {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 0 #334155;
+}
+
+html:not(.dark) .niyojan-table-scroll-viewport thead tr[class*="bg-[#1d446e]"] th,
+html:not(.dark) .niyojan-table-scroll-viewport thead tr[class*="bg-[#142d4c]"] th {
+  background-color: #1d446e !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 0 #0f2942;
+}
+
+html.dark .niyojan-table-scroll-viewport thead th,
+html.dark .niyojan-table-scroll-viewport thead td {
+  background-color: #0f172a;
+  color: #f8fafc;
+  box-shadow: 0 1px 0 #334155;
+}
+
+
+
+
